@@ -35,6 +35,18 @@ function sanitizeField(value, maxLength) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
+function getResendApiKey(env) {
+  if (typeof env.RESEND_API_KEY === "string" && env.RESEND_API_KEY.trim()) {
+    return env.RESEND_API_KEY.trim();
+  }
+  for (const [key, value] of Object.entries(env || {})) {
+    if (key.trim().toUpperCase() === "RESEND_API_KEY" && typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+  return "";
+}
+
 async function handleContactPost(request, env) {
   let body;
   try {
@@ -69,7 +81,8 @@ async function handleContactPost(request, env) {
     return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400);
   }
 
-  if (!env.RESEND_API_KEY) {
+  const resendApiKey = getResendApiKey(env);
+  if (!resendApiKey) {
     console.error("Missing RESEND_API_KEY secret in Cloudflare Worker environment.");
     return jsonResponse(
       {
@@ -116,7 +129,7 @@ async function handleContactPost(request, env) {
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${resendApiKey}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
@@ -132,10 +145,17 @@ async function handleContactPost(request, env) {
     if (!resendRes.ok) {
       const errorText = await resendRes.text();
       console.error("Resend API error:", resendRes.status, errorText);
+      let detail = "";
+      try {
+        const parsed = JSON.parse(errorText);
+        if (parsed && parsed.message) detail = ` (${parsed.message})`;
+      } catch {
+        // ignore non-JSON error body
+      }
       return jsonResponse(
         {
           ok: false,
-          error: "Unable to deliver inquiry right now. Please email info@fluxsentinel.com directly."
+          error: `Unable to deliver inquiry right now${detail}. Please email info@fluxsentinel.com directly.`
         },
         502
       );
