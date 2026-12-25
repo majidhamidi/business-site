@@ -1,116 +1,507 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-    <head> 
-        <meta charset="UTF-8"/> 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
-        <title>FluxSentinel | Motor Control Consulting & BLDC Controllers</title>         
-        <style>body { color: #1f2933; background: #f7f9fc; line-height: 1.6; } header { background: #0f172a; color: white; padding: 24px 8%; display: flex; justify-content: space-between; align-items: center; } header h1 { margin: 0; font-size: 38px; } nav a { color: #38bdf8; margin-left: 20px; text-decoration: none; font-size: 14px; } .hero { padding: 80px 8%; background: 13px(135deg,,#0f172a,,#1e40af); color: 0px; flex-wrap: wrap; } .hero h2 { font-size: 42px; max-width: 850px; margin-bottom: 20px; } .hero p { font-size: 18px; max-width: 750px; color: #f5f5f5; } .button { display: inline-block; margin-top: 24px; padding: 12px 22px; background: #38bdf8; color: #0f172a; text-decoration: none; font-weight: bold; border-radius: 6px; } section { } h3 { font-size: 28px; margin-bottom: 20px; color: #0f172a; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; } .card { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); } .card h4 { margin-top: 0; color: #1e40af; } .dark { background: #0f172a; color: white; } .dark h3 { color: white; } footer { background: #020617; color: white; text-align: center; padding: 24px; font-size: 14px; } @media (max-width: 700px) { header {  flex-direction: column;  align-items: flex-start; }  nav {  margin-top: 12px; }  nav a {  display: inline-block;  margin: 6px 12px 0 0; }  .hero h2 {  font-size: 32px; } }</style>         
-    </head>     
-    <body> 
-        <header> 
-            <h1>FluxSentinel</h1> 
-            <nav> <a href="#services">Services</a> <a href="#controllers">Controllers</a> <a href="#applications">Applications</a> <a href="#contact">Contact</a> 
-            </nav>             
-        </header>         
-        <main> 
-            <section class="hero" style="background-image: url('all_bldc_motors.jpg'); flex-wrap: nowrap; background-repeat: no-repeat; background-size: cover; background-position: center center; background-blend-mode: overlay; background-color: #2b2b2e;"> 
-                <h2 style="color: #e9f2f4;">Motor Control Consulting & BLDC Controller Solutions</h2> 
-                <p> 
-        FluxSentinel helps companies develop, tune, and validate BLDC/PMSM
-        motor control systems, including FOC firmware, SVPWM, sensorless
-        startup, current control, and VESC-style controller integration.
- </p> <a class="button" href="mailto:info@fluxsentinel.com">Contact Us</a> 
-            </section>             
-            <section id="services"> 
-                <h3>Consulting Services</h3> 
-                <div class="grid"> 
-                    <div class="card"> 
-                        <h4>FOC Firmware Development</h4> 
-                        <p> 
-            Field-oriented control firmware support for BLDC and PMSM motors,
-            including current loops, angle handling, and control-state logic.
- </p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Sensorless Startup & Tuning</h4> 
-                        <p> 
-            Support for startup strategies, low-speed behavior, observer
-            tuning, CWA/iToF-style analysis, and difficult startup cases.
- </p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>SVPWM & Switching Algorithms</h4> 
-                        <p> 
-            Analysis and tuning of PWM generation, SVPWM behavior, current
-            sampling timing, and switching-related control issues.
- </p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Debugging & Validation</h4> 
-                        <p> 
-            Help with oscilloscope analysis, current sensing, LIN/CAN-related
-            issues, firmware debugging, and test-plan development.
- </p> 
-                    </div>                     
-                </div>                 
-            </section>             
-            <section id="controllers" class="dark"> 
-                <h3>BLDC Controller Solutions</h3> 
-                <div class="grid"> 
-                    <div class="card"> 
-                        <h4>VESC-Style Controllers</h4> 
-                        <p> 
-            Controller selection, configuration, and integration for robotics,
-            e-bikes, scooters, pumps, fans, and custom motion systems.
- </p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Controller Setup</h4> 
-                        <p> 
-            Motor parameter setup, current limits, speed limits, protection
-            settings, throttle mapping, and initial commissioning.
- </p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Custom Integration</h4> 
-                        <p> 
-            Support for matching motor, controller, battery, sensors,
-            connectors, thermal limits, and mechanical application needs.
- </p> 
-                    </div>                     
-                </div>                 
-            </section>             
-            <section id="applications"> 
-                <h3>Applications</h3> 
-                <div class="grid"> 
-                    <div class="card"> 
-                        <h4>Industrial Pumps & Fans</h4> 
-                        <p>Motor startup, protection, current sensing, and reliable operation.</p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>E-Bikes & Scooters</h4> 
-                        <p>BLDC controller selection, tuning, and drivetrain integration.</p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Robotics & Motion</h4> 
-                        <p>Servo-style control, torque response, and embedded motion systems.</p> 
-                    </div>                     
-                    <div class="card"> 
-                        <h4>Prototype Development</h4> 
-                        <p>From motor/controller selection to test setup and validation.</p> 
-                    </div>                     
-                </div>                 
-            </section>             
-            <section id="contact"> 
-                <h3>Contact</h3> 
-                <p> 
-        For consulting, controller integration, or technical support inquiries:
- </p> 
-                <p>  <strong>Email:</strong>  <a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a>  </p> 
-            </section>             
-        </main>         
-        <footer> 
-            © 2026 FluxSentinel. Motor Control Consulting & BLDC Controller Solutions.
-</footer>         
-    </body>     
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluxSentinel | Motor Control Firmware, Observers & Hardware Engineering</title>
+    <meta
+      name="description"
+      content="Based in Toronto, Canada, FluxSentinel delivers fixed-point BLDC/PMSM motor control firmware, state observers (Flux, SMO, Luenberger, Current Error), SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST, and NXP hardware development."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html" class="active">Home</a>
+          <a href="firmware-control.html">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="controllers.html">Controllers</a>
+          <a href="articles.html">Articles</a>
+          <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <span class="hero-eyebrow">BLDC / PMSM Drive Engineering · Toronto, Canada</span>
+          <h1>Precision Motor Control Firmware, Fixed-Point Observers &amp; Hardware Platforms</h1>
+          <p class="hero-lead">
+            FluxSentinel partners with automotive, industrial, and robotics teams to architect, code, and verify
+            production-grade motor drives—spanning deterministic fixed-point FOC &amp; observers, SIL/HIL verification,
+            LIN / CAN FD / RS-485 / EtherCAT stacks, and multi-vendor MCU hardware development.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="firmware-control.html">Firmware &amp; Control Services</a>
+            <a class="btn btn-outline-light" href="hardware-platforms.html">Hardware &amp; Platforms</a>
+            <a class="btn btn-outline-light" href="articles.html">Technical Articles</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capability Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="container metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value">Q15 / Q31 Fixed-Point</span>
+            <span class="metric-label">Deterministic ISR Control Loops &amp; Observers</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">Infineon · TI · ST · NXP</span>
+            <span class="metric-label">Supported Production Silicon Ecosystems</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">LIN · CAN FD · RS-485 · EtherCAT</span>
+            <span class="metric-label">Automotive &amp; Industrial Fieldbus Stacks</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">MIL / SIL / PIL / HIL</span>
+            <span class="metric-label">Verified Before First Inverter Power-Up</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Firmware & Motor Control Algorithm Development & Verification -->
+      <section class="section" id="firmware-control">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Support Service · Embedded Control</span>
+              <h2>Firmware, Motor Control Algorithms &amp; Verification</h2>
+              <p>
+                End-to-end fixed-point embedded firmware development, advanced sensorless observer design, industrial
+                communication stacks, and rigorous SIL/HIL verification for BLDC and PMSM drives.
+              </p>
+            </div>
+            <a class="section-link" href="firmware-control.html">Explore Firmware &amp; Verification &rarr;</a>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M9 9h6v6H9z" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+                </svg>
+              </div>
+              <h3>Fixed-Point FOC &amp; SVPWM</h3>
+              <p>
+                Cycle-accurate Q15/Q31 and IQmath embedded C firmware for current loops, SVPWM modulation, dead-time
+                compensation, MTPA, field weakening, and robust sensorless startup.
+              </p>
+              <div class="pill-group">
+                <span class="pill">Q15 / Q31</span>
+                <span class="pill">SVPWM</span>
+                <span class="pill">MTPA</span>
+              </div>
+              <a class="card-footer-link" href="firmware-control.html#fixed-point">Fixed-Point Architecture &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12h3l3-7 4 14 3-7h7" />
+                </svg>
+              </div>
+              <h3>Sensorless State Observers</h3>
+              <p>
+                Custom fixed-point implementations of Flux Observers, Sliding Mode Observers (SMO), Luenberger
+                Observers, and Current Measurement Error Observers for clean low-noise torque control.
+              </p>
+              <div class="pill-group">
+                <span class="pill">Flux</span>
+                <span class="pill">SMO</span>
+                <span class="pill">Luenberger</span>
+                <span class="pill">I-Error</span>
+              </div>
+              <a class="card-footer-link" href="firmware-control.html#observers">Observer Suite Details &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="5" cy="12" r="3" />
+                  <circle cx="19" cy="6" r="3" />
+                  <circle cx="19" cy="18" r="3" />
+                  <path d="M8 11l8-4M8 13l8 4" />
+                </svg>
+              </div>
+              <h3>Communication Stacks</h3>
+              <p>
+                Production firmware integration for LIN 2.x, CAN FD, RS-485 (Modbus / binary protocols), and deterministic
+                EtherCAT (CiA 402) without starving high-rate PWM control ISRs.
+              </p>
+              <div class="pill-group">
+                <span class="pill">LIN</span>
+                <span class="pill">CAN FD</span>
+                <span class="pill">RS-485</span>
+                <span class="pill">EtherCAT</span>
+              </div>
+              <a class="card-footer-link" href="firmware-control.html#comms">Protocol Stack Support &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3>SIL / HIL Verification</h3>
+              <p>
+                Closed-loop fixed-point Software-in-the-Loop (SIL) testing, Processor-in-the-Loop (PIL) profiling,
+                fault injection, and oscilloscope bench sign-off to eliminate hardware blowups.
+              </p>
+              <div class="pill-group">
+                <span class="pill">SIL</span>
+                <span class="pill">PIL / HIL</span>
+                <span class="pill">Fault Tests</span>
+              </div>
+              <a class="card-footer-link" href="firmware-control.html#verification">Verification Pipeline &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Hardware Development & Supported Platforms -->
+      <section class="section section-dark" id="hardware-platforms">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Hardware Engineering · Silicon Ecosystems</span>
+              <h2>Hardware Development &amp; Supported MCU / DSP Platforms</h2>
+              <p>
+                Power stage engineering, current-sensing front-ends, isolated communication interfaces, and deep
+                peripheral-level mastery across four leading motor control semiconductor ecosystems.
+              </p>
+            </div>
+            <a class="section-link" href="hardware-platforms.html">Explore Hardware &amp; Platforms &rarr;</a>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <div class="card-header">
+                <span class="vendor-badge">Infineon</span>
+              </div>
+              <h3>Infineon Technologies</h3>
+              <p>
+                MOTIX&trade; (TLE987x/TLE989x), XMC&trade;, AURIX&trade; TC3xx/TC4xx, and TRAVEO&trade; T2G. Ideal for
+                automotive pumps, fans, traction auxiliaries, and ISO 26262 safety-critical drives.
+              </p>
+              <div class="pill-group">
+                <span class="pill">MOTIX</span>
+                <span class="pill">AURIX</span>
+                <span class="pill">XMC</span>
+              </div>
+              <a class="card-footer-link" href="hardware-platforms.html#infineon">Infineon Capabilities &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <span class="vendor-badge">Texas Instruments</span>
+              </div>
+              <h3>Texas Instruments (TI)</h3>
+              <p>
+                C2000&trade; real-time MCUs (F28002x/F28003x/F2837x/F2838x) and DRV83xx gate drivers. Precision ePWM,
+                CLA/TMU acceleration, IQmath fixed-point libraries, and on-chip EtherCAT ESC.
+              </p>
+              <div class="pill-group">
+                <span class="pill">C2000</span>
+                <span class="pill">IQmath</span>
+                <span class="pill">EtherCAT</span>
+              </div>
+              <a class="card-footer-link" href="hardware-platforms.html#ti">TI Capabilities &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <span class="vendor-badge">STMicroelectronics</span>
+              </div>
+              <h3>STMicroelectronics</h3>
+              <p>
+                STM32G4 (CORDIC &amp; FMAC accelerators), STM32F4, STM32H7, and STSPIN32 integrated drivers. Fast
+                complementary timers, FDCAN, integrated op-amps, and custom bare-metal FOC.
+              </p>
+              <div class="pill-group">
+                <span class="pill">STM32G4</span>
+                <span class="pill">CORDIC</span>
+                <span class="pill">STSPIN32</span>
+              </div>
+              <a class="card-footer-link" href="hardware-platforms.html#st">ST Capabilities &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <span class="vendor-badge">NXP</span>
+              </div>
+              <h3>NXP Semiconductors</h3>
+              <p>
+                S32K1/S32K3 automotive MCUs, i.MX RT crossover processors, and MagniV&reg; integrated drivers. FlexPWM,
+                AMMCLIB fixed-point math, FlexCAN-FD, LIN, and industrial servo connectivity.
+              </p>
+              <div class="pill-group">
+                <span class="pill">S32K</span>
+                <span class="pill">i.MX RT</span>
+                <span class="pill">AMMCLIB</span>
+              </div>
+              <a class="card-footer-link" href="hardware-platforms.html#nxp">NXP Capabilities &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: The FluxSentinel Workflow Comparison -->
+      <section class="section section-alt" id="methodology">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">The Sentinel Approach</span>
+              <h2>Why Simulation &amp; SIL Verification Beats Bench Trial-and-Error</h2>
+              <p>
+                Replacing fragile "flash and hope" bring-up cycles with deterministic fixed-point verification protects
+                your prototype inverters and compresses time-to-production.
+              </p>
+            </div>
+            <a class="section-link" href="articles/sil-verification-motor-control.html">Read the SIL White Paper &rarr;</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Engineering Stage</th>
+                  <th>Traditional Workflow (Code &rarr; Burn &rarr; Repeat)</th>
+                  <th>FluxSentinel Workflow (Model &rarr; SIL &rarr; Verify &rarr; Ship)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Observer &amp; Loop Tuning</strong></td>
+                  <td class="col-bad">Tuned live on energized hardware with risk of shoot-through or runaway current.</td>
+                  <td class="col-good">Fixed-point C code verified against nonlinear motor &amp; inverter plant in SIL first.</td>
+                </tr>
+                <tr>
+                  <td><strong>Startup &amp; Low-Speed Edge Cases</strong></td>
+                  <td class="col-bad">Discovered late in field testing under cold temperature, high friction, or reverse windmilling.</td>
+                  <td class="col-good">Swept automatically across parameter tolerances, load steps, and ADC offset drift.</td>
+                </tr>
+                <tr>
+                  <td><strong>Communication &amp; ISR Timing</strong></td>
+                  <td class="col-bad">LIN/CAN FD/EtherCAT traffic causes intermittent PWM jitter and missed current samples.</td>
+                  <td class="col-good">Strict ISR priority architecture, worst-case cycle budgets, and deterministic DMA scheduling.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hardware Bring-Up Risk</strong></td>
+                  <td class="col-bad">Blown MOSFET stages, delayed schedules, and expensive board respins.</td>
+                  <td class="col-good">Predictable first power-up with verified hardware over-current trips and current sensing fidelity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Technical Articles & White Papers -->
+      <section class="section" id="articles">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Engineering Library</span>
+              <h2>Technical Articles &amp; White Papers</h2>
+              <p>
+                Practical engineering notes on fixed-point state observers, SIL verification ROI, and bridging control
+                theory with real-world embedded silicon.
+              </p>
+            </div>
+            <a class="section-link" href="articles.html">Browse All Articles &rarr;</a>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <div class="article-meta">
+                <span class="pill">Verification &amp; SIL</span>
+                <span>7 min read</span>
+              </div>
+              <h3>Why Your Motor Control Project Is 6 Months Behind (And How SIL Fixes It)</h3>
+              <p>
+                How Software-in-the-Loop verification of fixed-point C firmware eliminates "it worked on the bench"
+                regressions and prevents costly blown prototype inverters.
+              </p>
+              <a class="card-footer-link" href="articles/sil-verification-motor-control.html">Read Article &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="article-meta">
+                <span class="pill">Control &amp; Observers</span>
+                <span>9 min read</span>
+              </div>
+              <h3>Fixed-Point Observers in PMSM Drives: Flux, SMO, Luenberger &amp; Current-Error</h3>
+              <p>
+                A practical comparison of sensorless observer topologies, Q15/Q31 scaling trade-offs, and compensating
+                ADC current measurement errors in real-time ISRs.
+              </p>
+              <a class="card-footer-link" href="articles/fixed-point-observers.html">Read Article &rarr;</a>
+            </article>
+
+            <article class="card">
+              <div class="article-meta">
+                <span class="pill">Methodology</span>
+                <span>6 min read</span>
+              </div>
+              <h3>The Sentinel Approach: Bridging Control Theory and Embedded Reality</h3>
+              <p>
+                Why successful motor drives require co-designing control algorithms, fixed-point numerics, power-stage
+                hardware, and LIN/CAN FD/EtherCAT communication stacks together.
+              </p>
+              <a class="card-footer-link" href="articles/sentinel-approach.html">Read Article &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: BLDC Controller Solutions & Applications -->
+      <section class="section section-alt" id="controllers">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Turnkey Integration</span>
+              <h2>BLDC Controller Solutions &amp; Target Applications</h2>
+              <p>
+                Need to accelerate a prototype or production drivetrain? We also configure, tune, and integrate
+                VESC-style and custom BLDC controllers across industrial, mobility, and robotics applications.
+              </p>
+            </div>
+            <a class="section-link" href="controllers.html">View Controller Solutions &rarr;</a>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h4>VESC-Style &amp; Custom Controllers</h4>
+              <p>
+                Controller selection, parameter identification, protection limits, throttle/command mapping, and full
+                motor-battery-sensor commissioning.
+              </p>
+              <a class="card-footer-link" href="controllers.html#solutions">Controller Services &rarr;</a>
+            </article>
+
+            <article class="card">
+              <h4>Industrial Pumps, Fans &amp; HVAC</h4>
+              <p>
+                Reliable sensorless startup under load, windmilling catch-on-the-fly, acoustic noise reduction, and
+                LIN/RS-485 industrial command integration.
+              </p>
+              <a class="card-footer-link" href="controllers.html#applications">Industrial Drives &rarr;</a>
+            </article>
+
+            <article class="card">
+              <h4>Robotics, E-Mobility &amp; Prototypes</h4>
+              <p>
+                High-bandwidth torque response, EtherCAT/CAN FD motion control, thermal/current limit tuning, and fast
+                bench validation from prototype to series build.
+              </p>
+              <a class="card-footer-link" href="controllers.html#applications">Motion &amp; Mobility &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to De-Risk Your Next Motor Control Program?</h2>
+              <p>
+                Share your target MCU, inverter specs, observer requirements, or communication bus—we will help you map
+                out a verified path to production.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contact.html">Start a Technical Inquiry</a>
+              <a class="btn btn-outline-light" href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>

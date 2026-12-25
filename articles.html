@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Articles &amp; White Papers | FluxSentinel</title>
+    <meta
+      name="description"
+      content="FluxSentinel engineering articles on SIL verification, fixed-point motor control observers (Flux, SMO, Luenberger, Current Error), embedded silicon platforms, and drive architecture."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="firmware-control.html">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="controllers.html">Controllers</a>
+          <a href="articles.html" class="active">Articles</a>
+          <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Articles</span>
+          </nav>
+          <span class="hero-eyebrow">Engineering Library · White Papers</span>
+          <h1>Technical Articles &amp; Motor Control Insights</h1>
+          <p class="hero-lead">
+            Field-tested perspectives on fixed-point state observers, SIL verification economics, inverter hardware
+            bring-up, and building reliable embedded motor drives across Infineon, TI, ST, and NXP platforms.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar" role="group" aria-label="Filter articles by category">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Topics</button>
+            <button class="filter-btn" type="button" data-filter="verification" aria-pressed="false">Verification &amp; SIL</button>
+            <button class="filter-btn" type="button" data-filter="observers" aria-pressed="false">Control &amp; Observers</button>
+            <button class="filter-btn" type="button" data-filter="methodology" aria-pressed="false">Embedded Architecture</button>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card article-card" data-category="verification methodology">
+              <div class="article-meta">
+                <span class="pill">Verification &amp; SIL</span>
+                <span>7 min read</span>
+              </div>
+              <h3>Why Your Motor Control Project Is 6 Months Behind (And How SIL Fixes It)</h3>
+              <p>
+                Hardware prototypes are expensive to blow up and slow to debug. Learn how running production fixed-point
+                C code inside Software-in-the-Loop (SIL) plant simulations exposes startup, overflow, and fault bugs
+                months earlier—at a fraction of the cost of silicon failures.
+              </p>
+              <div class="pill-group">
+                <span class="pill pill-neutral">SIL / HIL</span>
+                <span class="pill pill-neutral">Inverter ROI</span>
+                <span class="pill pill-neutral">Regression Testing</span>
+              </div>
+              <a class="card-footer-link" href="articles/sil-verification-motor-control.html">Read Full Article &rarr;</a>
+            </article>
+
+            <article class="card article-card" data-category="observers">
+              <div class="article-meta">
+                <span class="pill">Control &amp; Observers</span>
+                <span>9 min read</span>
+              </div>
+              <h3>Fixed-Point Observers in PMSM Drives: Flux, SMO, Luenberger &amp; Current-Error</h3>
+              <p>
+                A practical engineering comparison of Flux Observers, Sliding Mode Observers (SMO), Luenberger Observers,
+                and Current Measurement Error Observers—focusing on Q15/Q31 scaling, phase-lag compensation, and ADC
+                offset drift suppression in high-rate PWM ISRs.
+              </p>
+              <div class="pill-group">
+                <span class="pill pill-neutral">Q15 / Q31</span>
+                <span class="pill pill-neutral">Flux &amp; SMO</span>
+                <span class="pill pill-neutral">Luenberger</span>
+              </div>
+              <a class="card-footer-link" href="articles/fixed-point-observers.html">Read Full Article &rarr;</a>
+            </article>
+
+            <article class="card article-card" data-category="methodology verification">
+              <div class="article-meta">
+                <span class="pill">Embedded Architecture</span>
+                <span>6 min read</span>
+              </div>
+              <h3>The Sentinel Approach: Bridging Control Theory and Embedded Reality</h3>
+              <p>
+                Control equations that work on paper routinely fail when ADC ringing, dead-time distortion, fixed-point
+                quantization, and CAN FD / EtherCAT interrupts collide. Here is our methodology for shipping rock-solid
+                drives across Infineon, TI, ST, and NXP silicon.
+              </p>
+              <div class="pill-group">
+                <span class="pill pill-neutral">Co-Design</span>
+                <span class="pill pill-neutral">Silicon Peripherals</span>
+                <span class="pill pill-neutral">Fieldbuses</span>
+              </div>
+              <a class="card-footer-link" href="articles/sentinel-approach.html">Read Full Article &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Have a Specific Control or Hardware Topic You Want Reviewed?</h2>
+              <p>
+                Explore our Firmware &amp; Control services, review our supported silicon platforms, or reach out
+                directly to discuss your engineering challenges.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contact.html">Contact FluxSentinel</a>
+              <a class="btn btn-outline-light" href="firmware-control.html">Firmware &amp; Control</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

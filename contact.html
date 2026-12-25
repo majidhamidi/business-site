@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Technical Consultation | FluxSentinel</title>
+    <meta
+      name="description"
+      content="Contact FluxSentinel for BLDC/PMSM fixed-point motor control firmware, state observers, SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST, or NXP hardware development."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="firmware-control.html">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="controllers.html">Controllers</a>
+          <a href="articles.html">Articles</a>
+          <a href="contact.html" class="nav-cta active">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Contact</span>
+          </nav>
+          <span class="hero-eyebrow">Engineering Inquiries</span>
+          <h1>Start a Technical Consultation</h1>
+          <p class="hero-lead">
+            Tell us about your motor control firmware, state observer requirements, SIL/HIL verification goals,
+            communication stack, or target silicon platform.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container article-layout">
+          <div class="prose" style="padding: 34px;">
+            <h2 style="margin-top: 0; border-top: none; padding-top: 0;">Project Scoping Brief</h2>
+            <p>
+              Fill in the details below to generate a structured technical inquiry email addressed directly to
+              <a href="mailto:info@fluxsentinel.com"><strong>info@fluxsentinel.com</strong></a>.
+            </p>
+
+            <form class="form-grid" data-inquiry-form>
+              <div class="form-field">
+                <label for="name">Your Name *</label>
+                <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
+              </div>
+
+              <div class="form-field">
+                <label for="company">Company / Organization</label>
+                <input id="company" name="company" type="text" placeholder="Acme Motion Systems" />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Work Email *</label>
+                <input id="email" name="email" type="email" required placeholder="alex@company.com" />
+              </div>
+
+              <div class="form-field">
+                <label for="topic">Primary Focus Area</label>
+                <select id="topic" name="topic">
+                  <option value="Fixed-Point FOC &amp; Observer Firmware">Fixed-Point FOC &amp; Observer Firmware</option>
+                  <option value="SIL / PIL / HIL Verification">SIL / PIL / HIL Verification</option>
+                  <option value="Communication Stack (LIN / CAN FD / RS-485 / EtherCAT)">Communication Stack (LIN / CAN FD / RS-485 / EtherCAT)</option>
+                  <option value="Hardware Development &amp; Silicon Bring-Up">Hardware Development &amp; Silicon Bring-Up</option>
+                  <option value="BLDC / VESC Controller Integration">BLDC / VESC Controller Integration</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="platform">Target Silicon / Hardware Platform</label>
+                <select id="platform" name="platform">
+                  <option value="Infineon (MOTIX / XMC / AURIX / TRAVEO)">Infineon (MOTIX / XMC / AURIX / TRAVEO)</option>
+                  <option value="Texas Instruments (C2000 / DRV83xx)">Texas Instruments (C2000 / DRV83xx)</option>
+                  <option value="STMicroelectronics (STM32G4 / F4 / H7 / STSPIN32)">STMicroelectronics (STM32G4 / F4 / H7 / STSPIN32)</option>
+                  <option value="NXP (S32K / i.MX RT / MagniV)">NXP (S32K / i.MX RT / MagniV)</option>
+                  <option value="VESC-Style / Custom Controller / Undecided">VESC-Style / Custom Controller / Undecided</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="message">Technical Summary *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Include voltage/power rating, motor type (BLDC/PMSM), observer or startup challenges, required fieldbus (LIN, CAN FD, RS-485, EtherCAT), and target timeline..."
+                ></textarea>
+              </div>
+
+              <div class="form-field full">
+                <button class="btn btn-secondary" type="submit" style="width: fit-content;">
+                  Prepare Email to info@fluxsentinel.com
+                </button>
+                <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+              </div>
+            </form>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <h4>Direct Contact</h4>
+              <p style="margin-bottom: 10px;">
+                Located in Toronto and supporting engineering teams worldwide. Prefer emailing directly? Reach our team at:
+              </p>
+              <p style="margin-bottom: 8px;">
+                <strong>Location:</strong> Toronto, ON, Canada
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>Email:</strong> <a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a>
+              </p>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>Typical Engagements</h4>
+              <ul class="check-list">
+                <li>Fixed-point FOC &amp; observer development (Flux, SMO, Luenberger, Current Error)</li>
+                <li>SIL verification harness &amp; regression test plans</li>
+                <li>LIN, CAN FD, RS-485 &amp; EtherCAT stack integration</li>
+                <li>Infineon, TI, ST &amp; NXP hardware review and bring-up</li>
+                <li>Sensorless startup debugging &amp; oscilloscope diagnostics</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

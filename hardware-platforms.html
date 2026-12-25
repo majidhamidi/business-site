@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardware Development &amp; Supported Platforms | FluxSentinel</title>
+    <meta
+      name="description"
+      content="Motor drive hardware development and supported silicon platforms: Infineon, Texas Instruments (TI), STMicroelectronics, and NXP—covering inverter design, current sensing, and LIN/CAN FD/RS-485/EtherCAT interfaces."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="firmware-control.html">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html" class="active">Hardware &amp; Platforms</a>
+          <a href="controllers.html">Controllers</a>
+          <a href="articles.html">Articles</a>
+          <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Hardware &amp; Supported Platforms</span>
+          </nav>
+          <span class="hero-eyebrow">Hardware Engineering · Multi-Vendor Silicon</span>
+          <h1>Hardware Development &amp; Supported Motor Control Platforms</h1>
+          <p class="hero-lead">
+            Great motor control starts at the silicon and power-stage boundary. We design and bring up inverter
+            electronics, current-sensing front-ends, and isolated communication hardware across Infineon, Texas
+            Instruments, STMicroelectronics, and NXP ecosystems.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#platforms">Supported Silicon</a>
+            <a class="btn btn-outline-light" href="#matrix">Platform Selection Matrix</a>
+            <a class="btn btn-outline-light" href="#hardware-design">Hardware Capabilities</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supported Silicon Platforms -->
+      <section class="section" id="platforms">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Supported Silicon Ecosystems</span>
+              <h2>Four Production-Proven Motor Control Platforms</h2>
+              <p>
+                We architect firmware and board support packages directly against each vendor's PWM timers, ADC
+                triggering pipelines, math accelerators, and safety/protection peripherals—no bloated generic wrappers.
+              </p>
+            </div>
+            <a class="section-link" href="firmware-control.html">See Fixed-Point Firmware &amp; Observers &rarr;</a>
+          </div>
+
+          <div class="grid grid-2">
+            <!-- Infineon -->
+            <article class="card" id="infineon">
+              <div class="card-header">
+                <span class="vendor-badge">Infineon Technologies</span>
+                <span class="pill">Automotive &amp; Industrial</span>
+              </div>
+              <h3>Infineon MOTIX&trade;, XMC&trade;, AURIX&trade; &amp; TRAVEO&trade;</h3>
+              <p>
+                Deep experience with Infineon's integrated smart bridge drivers and multi-core automotive controllers for
+                pumps, thermal fans, EPS/e-axle auxiliaries, and industrial inverters.
+              </p>
+              <ul class="check-list">
+                <li><strong>Target Families:</strong> MOTIX TLE987x / TLE989x (integrated gate driver + LIN/CAN), XMC1300 / XMC4000, AURIX TC3xx / TC4xx, TRAVEO T2G.</li>
+                <li><strong>Key Peripherals:</strong> CCU6 / CCU8 / GTM-TOM complementary PWM, synchronized VADC/EVADC, MATH coprocessor (CORDIC/DIV).</li>
+                <li><strong>Fixed-Point &amp; Comms:</strong> Compact Q15/Q31 observer kernels on Cortex-M0/M3/M4 &amp; TriCore; native LIN 2.2, CAN FD, and EtherCAT (XMC4300/4800).</li>
+              </ul>
+            </article>
+
+            <!-- Texas Instruments -->
+            <article class="card" id="ti">
+              <div class="card-header">
+                <span class="vendor-badge">Texas Instruments (TI)</span>
+                <span class="pill">Real-Time DSP Control</span>
+              </div>
+              <h3>TI C2000&trade; Real-Time MCUs &amp; DRV83xx Ecosystem</h3>
+              <p>
+                High-precision digital power and high-speed PMSM/BLDC servo control leveraging TI's industry-leading
+                ePWM timing resolution, Control Law Accelerator (CLA), and IQmath fixed-point toolkit.
+              </p>
+              <ul class="check-list">
+                <li><strong>Target Families:</strong> TMS320F28002x, F28003x, F28004x, F2837xD, F2838xD (dual-core + CM), paired with DRV83xx / UCC21xxx gate drivers.</li>
+                <li><strong>Key Peripherals:</strong> High-resolution ePWM with Trip-Zone CMPSS hardware OC protection, 12/16-bit multi-ADC, TMU &amp; CLA co-processing.</li>
+                <li><strong>Fixed-Point &amp; Comms:</strong> IQmath / Q-format fixed-point FOC &amp; observers, FSI, MCAN (CAN FD), LIN, RS-485, and on-chip EtherCAT ESC (F2838x).</li>
+              </ul>
+            </article>
+
+            <!-- STMicroelectronics -->
+            <article class="card" id="st">
+              <div class="card-header">
+                <span class="vendor-badge">STMicroelectronics</span>
+                <span class="pill">Mixed-Signal &amp; Servo</span>
+              </div>
+              <h3>STM32G4, STM32F4 / H7 &amp; STSPIN32 Motor Drivers</h3>
+              <p>
+                Cost-effective, tightly integrated motor drives exploiting STM32G4's dedicated CORDIC trigonometric and
+                FMAC filtering hardware accelerators alongside fast on-chip op-amps and comparators.
+              </p>
+              <ul class="check-list">
+                <li><strong>Target Families:</strong> STM32G431 / G474, STM32F405 / F446 (VESC-class), STM32H7, and STSPIN32G4 / STSPIN32F0 integrated SIPs.</li>
+                <li><strong>Key Peripherals:</strong> Advanced TIM1 / TIM8 / HRTIM with break inputs, dual/triple simultaneous ADCs, programmable-gain op-amps (PGA), CORDIC &amp; FMAC.</li>
+                <li><strong>Fixed-Point &amp; Comms:</strong> Custom bare-metal Q15/Q31 firmware (or MCSDK optimization), FDCAN (CAN FD), LIN UART, RS-485 DE hardware mode, and external EtherCAT ESC.</li>
+              </ul>
+            </article>
+
+            <!-- NXP -->
+            <article class="card" id="nxp">
+              <div class="card-header">
+                <span class="vendor-badge">NXP Semiconductors</span>
+                <span class="pill">Automotive &amp; Crossover</span>
+              </div>
+              <h3>NXP S32K, i.MX RT, MagniV&reg; &amp; MCX Families</h3>
+              <p>
+                Scalable automotive and high-frequency industrial drives spanning single-chip MagniV actuators,
+                ASIL-ready S32K controllers, and GHz-class i.MX RT multi-axis servo platforms.
+              </p>
+              <ul class="check-list">
+                <li><strong>Target Families:</strong> S32K14x / S32K3xx, i.MX RT10xx / RT117x, MagniV S12ZVM, KV3x / KV5x, and MCX N/A series.</li>
+                <li><strong>Key Peripherals:</strong> eFlexPWM / FTM timers, PDB / BCTU hardware ADC trigger synchronization, AMMCLIB fixed-point motor control math.</li>
+                <li><strong>Fixed-Point &amp; Comms:</strong> Fractional 16/32-bit observers aligned with AMMCLIB, FlexCAN-FD, LPUART LIN / RS-485, and industrial EtherCAT networking.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Selection Matrix -->
+      <section class="section section-alt" id="matrix">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Architecture Comparison</span>
+              <h2>Silicon Platform Selection Matrix</h2>
+              <p>
+                Choosing the right MCU balances BOM cost, PWM/ADC precision, fixed-point compute headroom, functional
+                safety targets, and required fieldbus peripherals.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Platform Vendor</th>
+                  <th>Representative MCUs</th>
+                  <th>Control &amp; Math Strengths</th>
+                  <th>Native / Supported Fieldbuses</th>
+                  <th>Best-Fit Applications</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Infineon</strong></td>
+                  <td>MOTIX TLE987x/9x, XMC1300/4800, AURIX TC3xx/4xx</td>
+                  <td>Integrated 3-phase bridge driver (MOTIX), CCU8/GTM, ISO 26262 safety architecture</td>
+                  <td>LIN, CAN FD, RS-485, EtherCAT (XMC43/48)</td>
+                  <td>Automotive pumps/fans, HVAC, safety-critical EV auxiliaries, industrial drives</td>
+                </tr>
+                <tr>
+                  <td><strong>Texas Instruments</strong></td>
+                  <td>C2000 F28002x/3x/4x, F2837x, F2838x</td>
+                  <td>High-res ePWM, CMPSS fast trips, CLA/TMU, IQmath fixed-point execution</td>
+                  <td>CAN FD (MCAN), LIN, RS-485, On-Chip EtherCAT</td>
+                  <td>High-speed PMSM/BLDC servos, industrial inverters, robotics, precision drives</td>
+                </tr>
+                <tr>
+                  <td><strong>STMicroelectronics</strong></td>
+                  <td>STM32G4, STM32F4, STM32H7, STSPIN32</td>
+                  <td>CORDIC &amp; FMAC accelerators, integrated PGAs/comparators, TIM1/8/HRTIM</td>
+                  <td>CAN FD (FDCAN), LIN, RS-485, EtherCAT (SPI/FMC)</td>
+                  <td>E-mobility, drones, VESC-style controllers, compact industrial &amp; robotic actuators</td>
+                </tr>
+                <tr>
+                  <td><strong>NXP</strong></td>
+                  <td>S32K1/K3, i.MX RT, MagniV S12ZVM, KV5x</td>
+                  <td>eFlexPWM + BCTU/PDB sync, AMMCLIB fixed-point math, multi-axis headroom</td>
+                  <td>CAN FD (FlexCAN), LIN, RS-485, EtherCAT</td>
+                  <td>Automotive body/thermal motors, multi-axis industrial motion, smart actuators</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hardware Engineering Services -->
+      <section class="section section-dark" id="hardware-design">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Power Stage &amp; Mixed-Signal Design</span>
+              <h2>Motor Drive Hardware Development Capabilities</h2>
+              <p>
+                Observer accuracy and switching efficiency are fundamentally bounded by hardware signal integrity. We
+                bridge schematic/layout review, sensing front-end tuning, and instrumented board bring-up.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <h3>3-Phase Inverter &amp; Gate Drive Architecture</h3>
+              <p>
+                Power MOSFET, IGBT, and GaN stage selection, gate resistor tuning, bootstrap vs. isolated supply design,
+                and clean low-inductance power-loop PCB layout reviews.
+              </p>
+              <ul class="check-list">
+                <li>Switching loss, thermal budget &amp; bus capacitor ripple sizing</li>
+                <li>Hardware shoot-through, desaturation &amp; cycle-by-cycle OC trip</li>
+                <li>Double-pulse testing &amp; V<sub>DS</sub> ring/overshoot damping</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Current &amp; Voltage Sensing Front-Ends</h3>
+              <p>
+                High-fidelity sensing tailored for fixed-point FOC and Current Measurement Error Observers—minimizing
+                common-mode transients, shunt ringing, and ADC sample distortion.
+              </p>
+              <ul class="check-list">
+                <li>Single-shunt, dual/triple low-side shunt &amp; inline Hall/shunt topologies</li>
+                <li>Op-amp gain/bandwidth sizing &amp; RC anti-aliasing filter alignment</li>
+                <li>Hardware comparator fault thresholds decoupled from software latency</li>
+              </ul>
+            </article>
+
+            <article class="card" id="comms-hw">
+              <h3>Communication Interface &amp; Isolation Hardware</h3>
+              <p>
+                Noise-immune physical-layer hardware architecture so switching dv/dt from the inverter never corrupts
+                fieldbus packets or causes bus-off lockups.
+              </p>
+              <ul class="check-list">
+                <li><strong>LIN &amp; CAN FD:</strong> Transceiver selection, common-mode chokes, split termination &amp; ESD/ISO 7637 protection</li>
+                <li><strong>RS-485:</strong> Galvanic isolation, fail-safe biasing, surge suppression &amp; ground-loop immunity</li>
+                <li><strong>EtherCAT:</strong> ESC/PHY clocking, differential pair routing, magnetics &amp; rugged RJ45 layout</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Board Bring-Up &amp; Oscilloscope Diagnostics</h3>
+              <p>
+                Structured first-power-up checklists, phase-current waveform verification, PWM-to-ADC timing audits, and
+                root-cause debugging for noisy, unstable, or thermally limited prototypes.
+              </p>
+              <ul class="check-list">
+                <li>Current probe &amp; differential voltage probe correlation against ADC counts</li>
+                <li>Dead-time distortion &amp; single-shunt reconstruction window checks</li>
+                <li>EMI/EMC pre-compliance layout &amp; snubber optimization guidance</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Selecting an MCU or Reviewing a Motor Drive Schematic?</h2>
+              <p>
+                Catch power-loop, current-sensing, and peripheral pin-mux pitfalls before PCB fabrication. We support
+                architecture selection, schematic/layout review, and full firmware bring-up.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contact.html">Schedule a Hardware Review</a>
+              <a class="btn btn-outline-light" href="firmware-control.html">Explore Firmware Services</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

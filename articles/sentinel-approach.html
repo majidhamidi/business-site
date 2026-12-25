@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Sentinel Approach: Bridging Control Theory and Embedded Reality | FluxSentinel</title>
+    <meta
+      name="description"
+      content="FluxSentinel's engineering methodology uniting motor control theory, fixed-point C firmware, Infineon/TI/ST/NXP silicon peripherals, power hardware, and LIN/CAN FD/RS-485/EtherCAT stacks."
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../index.html">Home</a>
+          <a href="../firmware-control.html">Firmware &amp; Control</a>
+          <a href="../hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="../controllers.html">Controllers</a>
+          <a href="../articles.html" class="active">Articles</a>
+          <a href="../contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../articles.html">Articles</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>The Sentinel Approach</span>
+          </nav>
+          <span class="hero-eyebrow">FluxSentinel Signature Series · 6 min read</span>
+          <h1>The Sentinel Approach: Bridging Control Theory and Embedded Reality</h1>
+          <p class="hero-lead">
+            Why motor control projects stall in the gap between control engineers, firmware developers, and power
+            electronics teams—and how co-designing all three layers eliminates late-stage surprises.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container article-layout">
+          <article class="prose">
+            <h2>The Seam Where Motor Drives Fail</h2>
+            <p>
+              Most motor drive failures do not happen purely inside a transfer function or purely inside a schematic—they
+              happen at the seams between disciplines:
+            </p>
+            <ul>
+              <li>A control engineer designs a crisp observer assuming ideal current feedback, unaware that single-shunt ringing corrupts narrow SVPWM sectors.</li>
+              <li>A hardware engineer routes a CAN FD or RS-485 transceiver next to a high-dv/dt gate drive loop, triggering intermittent bus-off faults under peak torque.</li>
+              <li>An embedded developer integrates a LIN or EtherCAT stack that briefly masks interrupts and shifts the PWM-to-ADC sample instant by microseconds.</li>
+            </ul>
+
+            <h2>Four Pillars of the Sentinel Methodology</h2>
+
+            <h3>1. Silicon-Aware Hardware &amp; Peripheral Architecture</h3>
+            <p>
+              Whether targeting Infineon MOTIX/AURIX, TI C2000, STM32G4/H7, or NXP S32K/i.MX RT, we map PWM timers,
+              ADC triggers, comparator hardware trips, and math accelerators (CORDIC, FMAC, CLA, AMMCLIB) before
+              schematic freeze. Protection is anchored in hardware first, software second.
+            </p>
+
+            <h3>2. Deterministic Fixed-Point Control &amp; Observers</h3>
+            <p>
+              Every algorithm—from FOC current loops and SVPWM to Flux, Sliding Mode, Luenberger, and Current
+              Measurement Error Observers—is architected for fixed-point Q15/Q31 execution with bounded cycle counts and
+              verified saturation behavior.
+            </p>
+
+            <h3>3. Non-Intrusive Fieldbus Integration</h3>
+            <p>
+              Communication stacks (LIN, CAN FD, RS-485, EtherCAT) run on clean DMA and priority-isolated task
+              boundaries, sharing atomic double-buffered telemetry with the hard real-time control ISR so network traffic
+              never perturbs current control.
+            </p>
+
+            <h3>4. Continuous SIL-to-Bench Verification</h3>
+            <p>
+              We validate production C code in SIL across thermal, parameter, and fault extremes, profile exact cycles in
+              PIL, and correlate every bench oscilloscope trace back to the model—closing the loop from mathematical
+              intent to production silicon.
+            </p>
+
+            <div class="callout">
+              <strong>Bottom Line:</strong> When control theory, fixed-point firmware, power hardware, and verification
+              are engineered as one coherent system, motor drives start reliably, run quietly, and pass qualification on
+              schedule.
+            </div>
+          </article>
+
+          <aside>
+            <div class="sidebar-card">
+              <h4>Explore Capabilities</h4>
+              <ul class="sidebar-links">
+                <li><a href="../firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+                <li><a href="../hardware-platforms.html">Supported Silicon Platforms</a></li>
+                <li><a href="../controllers.html">BLDC Controller Solutions</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>More Technical Articles</h4>
+              <ul class="sidebar-links">
+                <li><a href="sil-verification-motor-control.html">Why Your Motor Control Project Is 6 Months Behind</a></li>
+                <li><a href="fixed-point-observers.html">Fixed-Point Observers in PMSM Drives</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>Work With FluxSentinel</h4>
+              <p style="font-size: 0.9rem;">
+                Bring unified control, firmware, and hardware expertise into your next motor drive program.
+              </p>
+              <a class="btn btn-secondary" href="../contact.html" style="width: 100%;">Start a Conversation</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="../index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="../firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="../firmware-control.html#observers">State Observers</a></li>
+              <li><a href="../firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="../controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="../hardware-platforms.html#infineon">Infineon</a></li>
+              <li><a href="../hardware-platforms.html#ti">Texas Instruments (TI)</a></li>
+              <li><a href="../hardware-platforms.html#st">STMicroelectronics</a></li>
+              <li><a href="../hardware-platforms.html#nxp">NXP Semiconductors</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="../articles.html">All Articles</a></li>
+              <li><a href="../contact.html">Contact Form</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixed-Point Observers in PMSM Drives: Flux, SMO, Luenberger &amp; Current-Error | FluxSentinel</title>
+    <meta
+      name="description"
+      content="Engineering comparison of fixed-point Flux Observers, Sliding Mode Observers (SMO), Luenberger Observers, and Current Measurement Error Observers in embedded motor control firmware."
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../index.html">Home</a>
+          <a href="../firmware-control.html">Firmware &amp; Control</a>
+          <a href="../hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="../controllers.html">Controllers</a>
+          <a href="../articles.html" class="active">Articles</a>
+          <a href="../contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../articles.html">Articles</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Fixed-Point Observers</span>
+          </nav>
+          <span class="hero-eyebrow">Control &amp; Observers · 9 min read</span>
+          <h1>Fixed-Point Observers in PMSM Drives: Flux, SMO, Luenberger &amp; Current-Error</h1>
+          <p class="hero-lead">
+            Selecting and scaling the right state observer in Q15/Q31 fixed-point C determines your drive's minimum
+            sensorless speed, acoustic quietness, torque ripple, and CPU headroom.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container article-layout">
+          <article class="prose">
+            <h2>Why Fixed-Point Numerics Change Observer Design</h2>
+            <p>
+              In academic papers, observers are written in continuous time with double-precision floating-point arithmetic.
+              Inside a 25 kHz to 50 kHz interrupt service routine on an Infineon MOTIX, TI C2000, STM32G4, or NXP S32K
+              microcontroller, every state variable must fit cleanly inside per-unit Q15 or Q31 scaling without losing
+              low-speed dynamic range or wrapping under transient short-circuit currents.
+            </p>
+            <p>
+              Poorly scaled fixed-point observers suffer from quantization deadbands at low speed, integrator drift, and
+              excessive angle jitter. Properly engineered fixed-point observers achieve floating-point accuracy in a
+              fraction of the clock cycles.
+            </p>
+
+            <h2>Comparing the Four Observer Topologies</h2>
+
+            <h3>1. Flux Observer</h3>
+            <p>
+              Flux observers integrate the stator voltage equation minus ohmic drop and blend in the current-model flux
+              correction (or nonlinear flux-magnitude feedback) to eliminate pure-integrator drift. Because flux linkage
+              amplitude remains constant independent of electrical frequency, a well-scaled 32-bit fixed-point Flux
+              Observer maintains strong signal-to-noise ratio down to very low speeds—making it a favorite for silent
+              pumps, HVAC blowers, and variable-speed compressors.
+            </p>
+
+            <h3>2. Sliding Mode Observer (SMO)</h3>
+            <p>
+              The Sliding Mode Observer drives estimated stator current error to zero via a switching gain, extracting
+              back-EMF directly from the equivalent control effort. Replacing a hard signum function with a fixed-point
+              saturation or sigmoid boundary layer suppresses chattering while keeping robustness against inductance
+              variation and sudden load torque steps. Careful phase-lag compensation of the low-pass filter (or direct
+              PLL tracking) is essential at high electrical frequencies.
+            </p>
+
+            <h3>3. Luenberger Observer</h3>
+            <p>
+              A linear state-space Luenberger Observer models stator current and back-EMF states jointly, allowing direct
+              pole placement for predictable damping and noise rejection. In fixed-point C, scheduling the observer gain
+              matrix across speed regions yields smooth, low-ripple rotor angle estimation without the switching
+              harmonics of a naive SMO, and simplifies formal stability reviews.
+            </p>
+
+            <h3>4. Current Measurement Error Observer</h3>
+            <p>
+              Even the cleanest Flux, SMO, or Luenberger observer is degraded when the input phase currents contain
+              thermal ADC offset drift or shunt-amplifier gain mismatch. A DC offset on phase current injects a
+              1&times; electrical-frequency ripple into d/q currents, while gain mismatch injects a 2&times; harmonic.
+              A dedicated <strong>Current Measurement Error Observer</strong> estimates these offset and gain errors
+              online and subtracts them before Clarke/Park transformation—producing dramatically quieter motors and
+              more accurate sensorless angle estimation.
+            </p>
+
+            <div class="callout">
+              <strong>Fixed-Point Implementation Checklist:</strong> Always hold observer integrators in 32-bit (Q31 or
+              Q24) accumulators even when ADC inputs and outputs are Q15; normalize stator resistance and inductance by
+              base impedance; and verify worst-case bit growth across full speed and torque corners in SIL before
+              flashing hardware.
+            </div>
+
+            <h2>Quick Selection Guide</h2>
+            <div class="table-wrap" style="margin-top: 16px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Observer Type</th>
+                    <th>Primary Strength</th>
+                    <th>Key Fixed-Point Care Point</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Flux Observer</strong></td>
+                    <td>Superior low-speed SNR &amp; quiet operation</td>
+                    <td>32-bit flux accumulators + DC offset &amp; R<sub>s</sub> compensation</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sliding Mode (SMO)</strong></td>
+                    <td>High disturbance rejection &amp; parameter robustness</td>
+                    <td>Boundary-layer width tuning &amp; filter phase-delay compensation</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Luenberger Observer</strong></td>
+                    <td>Analytical pole placement &amp; low phase noise</td>
+                    <td>Speed-scheduled discrete gains for high-speed stability</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Current Error Observer</strong></td>
+                    <td>Eliminates 1&times;/2&times; torque ripple &amp; ADC drift</td>
+                    <td>Bandwidth separation so observer tracks drift, not load steps</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <aside>
+            <div class="sidebar-card">
+              <h4>Related Services</h4>
+              <ul class="sidebar-links">
+                <li><a href="../firmware-control.html#observers">Observer Engineering Services</a></li>
+                <li><a href="../firmware-control.html#fixed-point">Fixed-Point Q15/Q31 Coding</a></li>
+                <li><a href="../hardware-platforms.html#hardware-design">Current Sensing Front-Ends</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>More Technical Articles</h4>
+              <ul class="sidebar-links">
+                <li><a href="sil-verification-motor-control.html">Why Your Motor Control Project Is 6 Months Behind</a></li>
+                <li><a href="sentinel-approach.html">The Sentinel Approach: Bridging Theory &amp; Silicon</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>Tuning an Observer?</h4>
+              <p style="font-size: 0.9rem;">
+                Need help migrating floating-point observers to Q15/Q31 C or eliminating low-speed ripple?
+              </p>
+              <a class="btn btn-secondary" href="../contact.html" style="width: 100%;">Talk to an Engineer</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="../index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="../firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="../firmware-control.html#observers">State Observers</a></li>
+              <li><a href="../firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="../controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="../hardware-platforms.html#infineon">Infineon</a></li>
+              <li><a href="../hardware-platforms.html#ti">Texas Instruments (TI)</a></li>
+              <li><a href="../hardware-platforms.html#st">STMicroelectronics</a></li>
+              <li><a href="../hardware-platforms.html#nxp">NXP Semiconductors</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="../articles.html">All Articles</a></li>
+              <li><a href="../contact.html">Contact Form</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

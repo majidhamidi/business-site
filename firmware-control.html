@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firmware &amp; Motor Control Algorithms | FluxSentinel</title>
+    <meta
+      name="description"
+      content="Fixed-point motor control firmware development and verification: Flux Observer, Sliding Mode Observer, Luenberger Observer, Current Measurement Error Observer, LIN, CAN FD, RS-485, EtherCAT, and SIL/HIL validation."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="firmware-control.html" class="active">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="controllers.html">Controllers</a>
+          <a href="articles.html">Articles</a>
+          <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Firmware &amp; Motor Control</span>
+          </nav>
+          <span class="hero-eyebrow">Support Service · Control Algorithms &amp; Verification</span>
+          <h1>Firmware, Motor Control Algorithm Development &amp; Verification</h1>
+          <p class="hero-lead">
+            Deterministic fixed-point C firmware, sensorless state observers, industrial &amp; automotive communication
+            stacks, and closed-loop SIL/PIL/HIL verification built for real-world BLDC and PMSM motor drives.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#observers">State Observers</a>
+            <a class="btn btn-outline-light" href="#comms">Communication Stacks</a>
+            <a class="btn btn-outline-light" href="#verification">SIL / HIL Verification</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fixed-Point Coding & FOC Architecture -->
+      <section class="section" id="fixed-point">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Deterministic Embedded Control</span>
+              <h2>Fixed-Point Coding Firmware &amp; Core FOC Architecture</h2>
+              <p>
+                Many production motor drives run on cost-optimized MCUs without floating-point units—or demand strict
+                ISR timing budgets at 20 kHz to 100 kHz switching rates. We engineer production-ready fixed-point C
+                firmware with rigorous numerical scaling and saturation protection.
+              </p>
+            </div>
+            <a class="section-link" href="hardware-platforms.html">View Supported MCUs &rarr;</a>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h4>Q15 / Q31 &amp; IQmath Fixed-Point Design</h4>
+              <p>
+                Per-unit normalization, fractional Q-format scaling analysis, 32-bit/64-bit accumulator management,
+                anti-wraparound saturating arithmetic, and bit-exact verification against floating-point reference models.
+              </p>
+              <ul class="check-list">
+                <li>Zero dynamic allocation, MISRA-C aligned structure</li>
+                <li>Overflow, underflow &amp; limit-cycle verification</li>
+                <li>CORDIC, FMAC, CLA &amp; IQmath hardware acceleration</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h4>Field-Oriented Control &amp; SVPWM</h4>
+              <p>
+                High-bandwidth d/q current regulators with cross-coupling decoupling, anti-windup clamping, Space Vector
+                PWM (SVPWM), overmodulation, and inverter dead-time compensation.
+              </p>
+              <ul class="check-list">
+                <li>MTPA &amp; Field Weakening for extended speed range</li>
+                <li>Single-, dual-, and triple-shunt ADC trigger alignment</li>
+                <li>State-machine fault handling (OC, OV, UV, OT, stall)</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h4>Sensorless Startup &amp; Low-Speed Handoff</h4>
+              <p>
+                Reliable motor startup from standstill, heavy inertial/viscous loads, or spinning (catch-on-the-fly)
+                conditions with smooth open-loop-to-observer phase blending.
+              </p>
+              <ul class="check-list">
+                <li>Initial Position Detection (IPD) &amp; HFI strategies</li>
+                <li>CWA / iToF-style startup diagnostics &amp; tuning</li>
+                <li>Zero-torque-dip handoff to closed-loop observer</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- State Observers Deep Dive -->
+      <section class="section section-dark" id="observers">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Fixed-Point Estimation Suite</span>
+              <h2>Motor Control State Observers</h2>
+              <p>
+                We design, discretize, scale into fixed-point C, and tune four complementary observer families tailored
+                to your motor salience, speed range, noise floor, and current-sensing hardware.
+              </p>
+            </div>
+            <a class="section-link" href="articles/fixed-point-observers.html">Read Fixed-Point Observer Article &rarr;</a>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="card-header">
+                <h3>1. Flux Observer</h3>
+                <span class="pill">Wide Speed · Smooth Angle</span>
+              </div>
+              <p>
+                Estimates rotor/stator flux linkage directly in the &alpha;-&beta; frame using voltage-model and
+                current-model fusion (including nonlinear Ortega-style flux observers). Delivers clean position and speed
+                tracking down to very low speeds without pure-integrator DC drift.
+              </p>
+              <ul class="check-list">
+                <li>Fixed-point DC offset &amp; stator resistance (R<sub>s</sub>) drift compensation</li>
+                <li>Smooth flux-to-angle extraction via normalized PLL</li>
+                <li>Ideal for quiet pumps, HVAC fans, and wide-speed PMSM drives</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>2. Sliding Mode Observer (SMO)</h3>
+                <span class="pill">High Robustness · Fast Dynamics</span>
+              </div>
+              <p>
+                Extracts back-EMF via discontinuous/boundary-layer switching control on estimated stator current error.
+                Inherently robust to inductance variations, load torque disturbances, and parameter mismatch across
+                temperature extremes.
+              </p>
+              <ul class="check-list">
+                <li>Sigmoid / linear boundary-layer switching to suppress chattering</li>
+                <li>Phase-lag compensated filtering and PLL rotor angle tracking</li>
+                <li>Compact Q15/Q31 footprint with deterministic cycle count</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>3. Luenberger Observer</h3>
+                <span class="pill">Linear Pole Placement · Low Ripple</span>
+              </div>
+              <p>
+                Full-order and reduced-order linear state-space back-EMF and disturbance observers with analytical pole
+                placement. Offers predictable closed-loop bandwidth, low phase noise, and straightforward stability proofs
+                for safety-audited codebases.
+              </p>
+              <ul class="check-list">
+                <li>Speed-scheduled observer gains for consistent damping across RPM</li>
+                <li>Clean discrete-time Euler/Tustin fixed-point implementation</li>
+                <li>Minimal high-frequency switching noise in estimated torque &amp; speed</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>4. Current Measurement Error Observer</h3>
+                <span class="pill">Offset &amp; Gain Compensation</span>
+              </div>
+              <p>
+                Online estimation and active cancellation of phase-current ADC DC offset drift, shunt/amplifier gain
+                imbalance, and single-shunt reconstruction errors—eliminating fundamental (1&times;) and second-harmonic
+                (2&times;) torque ripple and audible motor whine.
+              </p>
+              <ul class="check-list">
+                <li>Cancels thermal ADC offset drift without stopping the motor</li>
+                <li>Compensates shunt gain mismatch &amp; inverter dead-time distortion</li>
+                <li>Directly improves sensorless Flux/SMO/Luenberger angle accuracy</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signal Flow Block Diagram -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">System Architecture</span>
+              <h2>Fixed-Point Control Loop &amp; Communication Partitioning</h2>
+              <p>
+                Strict separation between hard real-time PWM control ISRs (fixed-point FOC + observers) and asynchronous
+                communication stacks ensures zero control jitter under heavy bus load.
+              </p>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <svg viewBox="0 0 980 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FluxSentinel Fixed-Point FOC, Observer, and Communication Stack Architecture">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+              </defs>
+
+              <!-- Background bands -->
+              <rect x="12" y="14" width="220" height="260" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="122" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Comm &amp; Supervisory Task</text>
+              <text x="122" y="58" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">1 ms – 10 ms / DMA</text>
+
+              <rect x="258" y="14" width="484" height="260" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="500" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Hard Real-Time PWM Control ISR (Fixed-Point Q15 / Q31)</text>
+              <text x="500" y="58" text-anchor="middle" font-family="monospace" font-size="11" fill="#38bdf8">20 kHz – 100 kHz Deterministic Budget</text>
+
+              <rect x="768" y="14" width="200" height="260" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="868" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Power Stage &amp; Motor</text>
+              <text x="868" y="58" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">Infineon · TI · ST · NXP</text>
+
+              <!-- Comm Boxes -->
+              <rect x="30" y="78" width="184" height="46" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" />
+              <text x="122" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">LIN · CAN FD</text>
+              <text x="122" y="114" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#475569">RS-485 · EtherCAT</text>
+
+              <rect x="30" y="142" width="184" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+              <text x="122" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">State Machine &amp; Faults</text>
+              <text x="122" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Speed/Torque Ref · Limits</text>
+
+              <rect x="30" y="210" width="184" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
+              <text x="122" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Diagnostics &amp; SIL Hooks</text>
+              <text x="122" y="246" text-anchor="middle" font-family="monospace" font-size="10" fill="#0369a1">Telemetry · Trace Buffer</text>
+
+              <!-- ISR Boxes -->
+              <rect x="280" y="80" width="205" height="68" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3" />
+              <text x="382" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">FOC Current Loops</text>
+              <text x="382" y="122" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#bae6fd">Id/Iq PI · MTPA · FW</text>
+              <text x="382" y="137" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8">Inverse Park + Decoupling</text>
+
+              <rect x="515" y="80" width="205" height="68" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3" />
+              <text x="617" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SVPWM &amp; Dead-Time</text>
+              <text x="617" y="122" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#bae6fd">Duty Saturation · Overmod</text>
+              <text x="617" y="137" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8">ADC Sample Trigger Sync</text>
+
+              <rect x="280" y="176" width="215" height="78" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.3" />
+              <text x="387" y="199" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Sensorless Observer Bank</text>
+              <text x="387" y="218" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93c5fd">Flux · SMO · Luenberger</text>
+              <text x="387" y="236" text-anchor="middle" font-family="monospace" font-size="10" fill="#cbd5e1">Angle (&theta;) &amp; Speed (&omega;) Est.</text>
+
+              <rect x="520" y="176" width="200" height="78" rx="8" fill="#172554" stroke="#34d399" stroke-width="1.3" />
+              <text x="620" y="199" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Current Error Observer</text>
+              <text x="620" y="218" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#6ee7b7">ADC Offset &amp; Gain Comp.</text>
+              <text x="620" y="236" text-anchor="middle" font-family="monospace" font-size="10" fill="#cbd5e1">Clarke/Park Clean Ia, Ib, Ic</text>
+
+              <!-- Power Stage Boxes -->
+              <rect x="786" y="80" width="164" height="68" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" />
+              <text x="868" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3-Phase Inverter</text>
+              <text x="868" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Gate Drivers + MOSFETs</text>
+              <text x="868" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">BLDC / PMSM Load</text>
+
+              <rect x="786" y="176" width="164" height="78" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.4" />
+              <text x="868" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Sensing Front-End</text>
+              <text x="868" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Shunts · Vbus · Temp</text>
+              <text x="868" y="238" text-anchor="middle" font-family="monospace" font-size="10" fill="#047857">HW OC / Desat Trip</text>
+
+              <!-- Arrows -->
+              <line x1="214" y1="166" x2="278" y2="114" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="485" y1="114" x2="513" y2="114" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="720" y1="114" x2="784" y2="114" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="868" y1="148" x2="868" y2="174" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="786" y1="215" x2="722" y2="215" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="520" y1="215" x2="497" y2="215" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="382" y1="176" x2="382" y2="150" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            </svg>
+            <p class="diagram-caption">
+              Figure 1 — FluxSentinel real-time partitioning: asynchronous fieldbus communication decoupled from deterministic fixed-point FOC, Current Measurement Error Observer, and Sensorless Observer execution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Communication Stacks -->
+      <section class="section" id="comms">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Automotive &amp; Industrial Connectivity</span>
+              <h2>Communication Stacks for Motor Drives</h2>
+              <p>
+                A motor drive rarely operates in isolation. We integrate, optimize, and validate real-time communication
+                stacks alongside high-frequency motor control without introducing ISR latency spikes.
+              </p>
+            </div>
+            <a class="section-link" href="hardware-platforms.html#comms-hw">View Transceiver &amp; PHY Hardware &rarr;</a>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <span class="vendor-badge" style="margin-bottom: 12px; width: fit-content;">Automotive</span>
+              <h3>LIN</h3>
+              <p>
+                LIN 2.1 / 2.2A slave and master stacks tailored for automotive cooling fans, oil/water pumps, valves, and
+                HVAC blowers.
+              </p>
+              <ul class="check-list">
+                <li>LDF schedule table &amp; PID frame integration</li>
+                <li>Auto-baud, sleep/wakeup &amp; NAD assignment</li>
+                <li>Diagnostic frames &amp; fault status reporting</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="vendor-badge" style="margin-bottom: 12px; width: fit-content;">Automotive / Mobility</span>
+              <h3>CAN FD</h3>
+              <p>
+                High-throughput deterministic CAN FD stacks (up to 5–8 Mbps data phase) for EV auxiliaries, e-mobility,
+                robotics joints, and fleet telemetry.
+              </p>
+              <ul class="check-list">
+                <li>DBC signal packing, CRC &amp; alive counters</li>
+                <li>ISO-TP / UDS diagnostics &amp; CAN bootloaders</li>
+                <li>DMA/FIFO mailbox filtering for minimal CPU load</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="vendor-badge" style="margin-bottom: 12px; width: fit-content;">Industrial</span>
+              <h3>RS-485</h3>
+              <p>
+                Rugged differential serial communication stacks for industrial pumps, conveyors, compressors, and building
+                automation drives.
+              </p>
+              <ul class="check-list">
+                <li>Modbus RTU &amp; custom framed binary protocols</li>
+                <li>Precise DE/RE bus turnaround timing via hardware</li>
+                <li>CRC-16/32 error recovery &amp; noise-tolerant framing</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="vendor-badge" style="margin-bottom: 12px; width: fit-content;">Real-Time Motion</span>
+              <h3>EtherCAT</h3>
+              <p>
+                Sub-microsecond deterministic servo networking for multi-axis robotics, CNC spindles, and high-precision
+                industrial actuators.
+              </p>
+              <ul class="check-list">
+                <li>Distributed Clocks (DC) synced to PWM ISR</li>
+                <li>CiA 402 drive profile (CSP, CSV, CST modes)</li>
+                <li>PDO/SDO object dictionary &amp; ESI XML files</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verification & Validation Pipeline -->
+      <section class="section section-alt" id="verification">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Zero-Surprise Bring-Up</span>
+              <h2>Algorithm &amp; Firmware Verification Pipeline</h2>
+              <p>
+                Every line of control code is validated across simulation, target silicon profiling, and instrumented
+                bench testing so defects are caught in software rather than in blown silicon.
+              </p>
+            </div>
+            <a class="section-link" href="articles/sil-verification-motor-control.html">Read SIL Verification Guide &rarr;</a>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <h4>1. Model-in-the-Loop (MIL)</h4>
+              <p>
+                Continuous/discrete plant modeling including motor saturation, dead-time, ADC quantization, and load
+                profiles to prove observer stability before coding.
+              </p>
+            </article>
+            <article class="card">
+              <h4>2. Software-in-the-Loop (SIL)</h4>
+              <p>
+                Compile your actual production fixed-point C files into closed-loop plant simulation to verify overflow
+                safety, startup transitions, and fault recovery.
+              </p>
+            </article>
+            <article class="card">
+              <h4>3. Processor-in-the-Loop (PIL)</h4>
+              <p>
+                Execute compiled fixed-point control functions on the target Infineon/TI/ST/NXP core to measure exact CPU
+                cycles, ISR jitter, and numerical bit-accuracy.
+              </p>
+            </article>
+            <article class="card">
+              <h4>4. HIL &amp; Bench Sign-Off</h4>
+              <p>
+                Oscilloscope phase-current capture, current-probe calibration, thermal stress runs, bus load stress tests,
+                and formal verification test reports.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Need Support on Fixed-Point Observers, Firmware, or SIL Verification?</h2>
+              <p>
+                Whether you are debugging a tricky sensorless startup, porting observers to fixed-point C, or adding
+                CAN FD / EtherCAT to an existing drive, we can integrate directly with your engineering team.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contact.html">Discuss Your Firmware Project</a>
+              <a class="btn btn-outline-light" href="hardware-platforms.html">Explore Hardware Platforms</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

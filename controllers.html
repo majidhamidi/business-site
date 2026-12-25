@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLDC Controller Solutions &amp; Applications | FluxSentinel</title>
+    <meta
+      name="description"
+      content="FluxSentinel BLDC controller integration, VESC-style controller commissioning, motor-drivetrain matching, and industrial, e-mobility, robotics, and prototype applications."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="FluxSentinel Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="9.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M11 21.5C13.5 13.5 16.5 12 18 18C19.5 24 22.5 22.5 25 14.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2.2" fill="#38bdf8" />
+          </svg>
+          <span>
+            FluxSentinel
+            <span class="brand-sub">Motor Control Engineering</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary" data-site-nav>
+          <a href="index.html">Home</a>
+          <a href="firmware-control.html">Firmware &amp; Control</a>
+          <a href="hardware-platforms.html">Hardware &amp; Platforms</a>
+          <a href="controllers.html" class="active">Controllers</a>
+          <a href="articles.html">Articles</a>
+          <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>BLDC Controller Solutions</span>
+          </nav>
+          <span class="hero-eyebrow">Drivetrain Integration · Commissioning</span>
+          <h1>BLDC Controller Solutions &amp; Target Applications</h1>
+          <p class="hero-lead">
+            From VESC-style controller selection and commissioning to custom drivetrain matching across industrial
+            pumps, e-mobility, robotics, and rapid prototypes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Discuss Your Drivetrain</a>
+            <a class="btn btn-outline-light" href="firmware-control.html">Custom Firmware &amp; Observers</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="solutions">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Controller Integration</span>
+              <h2>BLDC &amp; PMSM Controller Services</h2>
+              <p>
+                Accelerate hardware prototypes or production systems with properly matched, tuned, and protected motor
+                controllers.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h3>VESC-Style Controllers</h3>
+              <p>
+                Controller selection, configuration, and integration for robotics, e-bikes, scooters, pumps, fans, and
+                custom motion systems—including custom firmware extensions and CAN FD telemetry.
+              </p>
+              <ul class="check-list">
+                <li>Power, voltage &amp; thermal margin sizing</li>
+                <li>FOC observer &amp; Hall/encoder hybrid configuration</li>
+                <li>Custom command interfaces (CAN, UART, PPM, ADC)</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Controller Setup &amp; Commissioning</h3>
+              <p>
+                Complete motor parameter identification, current and speed limits, regenerative braking bounds,
+                protection thresholds, throttle mapping, and safe initial bench commissioning.
+              </p>
+              <ul class="check-list">
+                <li>R<sub>s</sub>, L<sub>d</sub>/L<sub>q</sub>, and flux linkage characterization</li>
+                <li>Over-current, over-voltage &amp; thermal derating profiles</li>
+                <li>Repeatable production calibration procedures</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Custom System Integration</h3>
+              <p>
+                End-to-end engineering support for matching motor, inverter controller, battery pack, position sensors,
+                connectors, thermal limits, and mechanical load profiles.
+              </p>
+              <ul class="check-list">
+                <li>Motor-controller-battery efficiency matching</li>
+                <li>Wiring harness, EMI shielding &amp; sensing layout</li>
+                <li>Transition path from COTS prototype to custom PCB</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="applications">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Industries &amp; Use Cases</span>
+              <h2>Target Applications</h2>
+              <p>
+                Field-proven control tuning and integration tailored to the mechanical and environmental demands of each
+                application.
+              </p>
+            </div>
+            <a class="section-link" href="hardware-platforms.html">See Supported Hardware Platforms &rarr;</a>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <h4>Industrial Pumps &amp; Fans</h4>
+              <p>
+                Quiet sensorless startup, windmilling catch-on-the-fly, dry-run/stall protection, and LIN or RS-485
+                industrial bus integration.
+              </p>
+            </article>
+            <article class="card">
+              <h4>E-Bikes &amp; Scooters</h4>
+              <p>
+                Smooth low-speed torque delivery, field weakening for higher top speed, regen braking tuning, and CAN
+                battery/display integration.
+              </p>
+            </article>
+            <article class="card">
+              <h4>Robotics &amp; Motion</h4>
+              <p>
+                High-bandwidth servo torque control, low-ripple current error compensation, and deterministic EtherCAT
+                or CAN FD multi-axis actuation.
+              </p>
+            </article>
+            <article class="card">
+              <h4>Prototype Development</h4>
+              <p>
+                Rapid movement from motor/controller selection through test-bench setup, SIL verification, and
+                production firmware/hardware architecture.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="index.html" style="margin-bottom: 12px;">
+              <span>FluxSentinel</span>
+            </a>
+            <p>
+              Based in Toronto, Canada, FluxSentinel is a specialized motor control engineering consultancy for
+              BLDC/PMSM fixed-point firmware, state observers, SIL/HIL verification, communication stacks, and embedded
+              power hardware.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="firmware-control.html">Firmware &amp; Control Algorithms</a></li>
+              <li><a href="firmware-control.html#observers">State Observers (Flux/SMO/Luenberger)</a></li>
+              <li><a href="firmware-control.html#comms">LIN, CAN FD, RS-485 &amp; EtherCAT</a></li>
+              <li><a href="firmware-control.html#verification">SIL / HIL Verification</a></li>
+              <li><a href="controllers.html">BLDC Controller Solutions</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hardware Platforms</h4>
+            <ul>
+              <li><a href="hardware-platforms.html#infineon">Infineon (MOTIX, XMC, AURIX)</a></li>
+              <li><a href="hardware-platforms.html#ti">Texas Instruments (C2000)</a></li>
+              <li><a href="hardware-platforms.html#st">STMicroelectronics (STM32G4/H7)</a></li>
+              <li><a href="hardware-platforms.html#nxp">NXP (S32K, i.MX RT)</a></li>
+              <li><a href="hardware-platforms.html#hardware-design">Inverter &amp; Sensing Hardware</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources &amp; Contact</h4>
+            <ul>
+              <li><a href="articles.html">Technical Articles Hub</a></li>
+              <li><a href="articles/sil-verification-motor-control.html">SIL Verification White Paper</a></li>
+              <li><a href="articles/fixed-point-observers.html">Fixed-Point Observers Guide</a></li>
+              <li><a href="contact.html">Request Consultation</a></li>
+              <li><a href="mailto:info@fluxsentinel.com">info@fluxsentinel.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 FluxSentinel. Motor Control Firmware, Observers &amp; Hardware Engineering.</span>
+          <span>Toronto, ON, Canada &middot; info@fluxsentinel.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
