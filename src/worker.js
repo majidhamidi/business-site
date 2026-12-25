@@ -181,6 +181,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Consolidate apex domain GET/HEAD requests to canonical www host for SEO
+    if (url.hostname === "fluxsentinel.com" && (request.method === "GET" || request.method === "HEAD")) {
+      const canonical = new URL(request.url);
+      canonical.hostname = "www.fluxsentinel.com";
+      return Response.redirect(canonical.toString(), 301);
+    }
+
     if (url.pathname === "/api/contact") {
       if (request.method === "POST") {
         return handleContactPost(request, env);
