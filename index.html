@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FluxSentinel | Motor Control Firmware, Observers &amp; Hardware Consulting (North America)</title>
+    <title>FluxSentinel | Motor Control Firmware Development Consultant (Canada &amp; USA)</title>
     <meta
       name="description"
-      content="Toronto-based FluxSentinel provides BLDC/PMSM motor control consulting across Canada and the US: fixed-point FOC firmware, Flux/SMO/Luenberger/Current-Error observers, SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST &amp; NXP hardware."
+      content="Toronto-based motor control firmware development consultant serving Canada and the United States: fixed-point BLDC/PMSM FOC firmware, Flux/SMO/Luenberger/Current-Error observers, SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST &amp; NXP hardware."
     />
     <meta
       name="keywords"
-      content="motor control consulting North America, BLDC PMSM firmware Canada US, fixed-point FOC firmware, flux observer, sliding mode observer, Luenberger observer, current measurement error observer, SIL HIL motor control verification, LIN CAN FD RS-485 EtherCAT motor drive, Infineon TI C2000 STM32G4 NXP S32K, Toronto motor control engineering"
+      content="motor control firmware development consultant, motor control consulting North America, BLDC PMSM firmware consultant Canada US, fixed-point FOC firmware, flux observer, sliding mode observer, Luenberger observer, current measurement error observer, SIL HIL motor control verification, LIN CAN FD RS-485 EtherCAT motor drive, Infineon TI C2000 STM32G4 NXP S32K, Toronto motor control engineering"
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="geo.region" content="CA-ON" />
@@ -28,14 +28,14 @@
     <meta property="og:locale" content="en_CA" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://www.fluxsentinel.com/" />
-    <meta property="og:title" content="FluxSentinel | Motor Control Firmware, Observers &amp; Hardware Consulting (North America)" />
+    <meta property="og:title" content="FluxSentinel | Motor Control Firmware Development Consultant (Canada &amp; USA)" />
     <meta
       property="og:description"
-      content="Toronto-based BLDC/PMSM motor control consultancy serving North America (Canada &amp; USA): fixed-point FOC &amp; observers, SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST &amp; NXP platforms."
+      content="Toronto-based motor control firmware development consultant serving North America (Canada &amp; USA): fixed-point FOC &amp; observers, SIL/HIL verification, LIN/CAN FD/RS-485/EtherCAT stacks, and Infineon, TI, ST &amp; NXP platforms."
     />
     <meta property="og:image" content="https://www.fluxsentinel.com/all_bldc_motors.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FluxSentinel | Motor Control Firmware &amp; Hardware Consulting" />
+    <meta name="twitter:title" content="FluxSentinel | Motor Control Firmware Development Consultant" />
     <meta
       name="twitter:description"
       content="Fixed-point BLDC/PMSM FOC firmware, state observers, SIL/HIL verification, and Infineon/TI/ST/NXP hardware consulting across North America."
@@ -122,6 +122,51 @@
             "name": "FluxSentinel",
             "publisher": { "@id": "https://www.fluxsentinel.com/#organization" },
             "inLanguage": "en-CA"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do you provide motor control firmware development consulting for clients in the United States and Canada?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. FluxSentinel is based in Toronto, Ontario (EST/EDT) and provides motor control firmware development, algorithm verification, and hardware consulting for automotive, industrial, e-mobility, and robotics teams across Canada, the United States, and worldwide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which fixed-point state observers and BLDC/PMSM control algorithms do you develop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We write deterministic Q15/Q31 and IQmath fixed-point embedded C firmware for Field-Oriented Control (FOC), SVPWM, MTPA, field weakening, sensorless startup, and four state observer families: Flux Observers, Sliding Mode Observers (SMO), Luenberger Observers, and Current Measurement Error Observers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which MCU and DSP silicon platforms does FluxSentinel support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We support Infineon (MOTIX TLE987x/TLE989x, XMC, AURIX, TRAVEO), Texas Instruments (C2000 TMS320F28002x/3x/4x/37x/38x and DRV83xx), STMicroelectronics (STM32G4 CORDIC/FMAC, STM32F4/H7, STSPIN32), and NXP Semiconductors (S32K1/S32K3, i.MX RT, MagniV)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which automotive and industrial communication stacks can you integrate into motor drives?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We integrate LIN 2.x, CAN FD (with DBC mapping and UDS/ISO-TP diagnostics), RS-485 (Modbus RTU or custom binary protocols), and EtherCAT (CiA 402 with Distributed Clocks) using DMA and priority-isolated architectures that preserve hard real-time PWM control timing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does SIL and HIL verification prevent blown prototype inverters?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In our Software-in-the-Loop (SIL) workflow, your production fixed-point C control code is compiled and tested against a nonlinear motor and inverter plant model across startup, parameter drift, ADC offset, and fault corners before energizing hardware—followed by PIL cycle profiling and oscilloscope bench correlation."
+                }
+              }
+            ]
           }
         ]
       }
@@ -166,13 +211,13 @@
       <!-- Hero Section -->
       <section class="hero">
         <div class="container">
-          <span class="hero-eyebrow">BLDC / PMSM Drive Engineering · Toronto · Serving North America</span>
-          <h1>Precision Motor Control Firmware, Fixed-Point Observers &amp; Hardware Platforms</h1>
+          <span class="hero-eyebrow">Motor Control Firmware Development Consultant · Toronto · Canada &amp; USA</span>
+          <h1>Motor Control Firmware Development, Fixed-Point Observers &amp; Hardware Consulting</h1>
           <p class="hero-lead">
             Based in Toronto and serving automotive, industrial, and robotics teams across North America (Canada &amp;
-            the United States), FluxSentinel architects, codes, and verifies production-grade motor drives—spanning
-            deterministic fixed-point FOC &amp; observers, SIL/HIL verification, LIN / CAN FD / RS-485 / EtherCAT stacks,
-            and multi-vendor MCU hardware development.
+            the United States), FluxSentinel is a specialized motor control firmware development consultant helping you
+            architect, code, and verify production BLDC/PMSM drives—spanning fixed-point FOC &amp; observers, SIL/HIL
+            verification, LIN / CAN FD / RS-485 / EtherCAT stacks, and multi-vendor MCU hardware.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="firmware-control.html">Firmware &amp; Control Services</a>
@@ -545,6 +590,83 @@
               </p>
               <a class="card-footer-link" href="controllers.html#applications">Motion &amp; Mobility &rarr;</a>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Frequently Asked Questions -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-text">
+              <span class="section-kicker">Technical Consulting FAQ</span>
+              <h2>Frequently Asked Questions</h2>
+              <p>
+                Common questions from North American automotive, industrial, and robotics teams evaluating FluxSentinel
+                for motor control firmware, observers, and hardware engineering.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Do you provide motor control firmware development consulting for clients in the United States and Canada?</summary>
+              <div class="faq-answer">
+                <p>
+                  Yes. FluxSentinel is headquartered in Toronto, Ontario (EST/EDT) and works seamlessly with
+                  engineering teams across Canada, the United States, and globally—supporting remote firmware
+                  development, SIL/HIL test harnesses, schematic reviews, and live oscilloscope debugging sessions.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which fixed-point state observers and BLDC/PMSM control algorithms do you develop?</summary>
+              <div class="faq-answer">
+                <p>
+                  We write deterministic Q15/Q31 and IQmath fixed-point embedded C firmware for Field-Oriented Control
+                  (FOC), SVPWM, MTPA, field weakening, sensorless startup, and four specialized observer families:
+                  <strong>Flux Observers</strong>, <strong>Sliding Mode Observers (SMO)</strong>,
+                  <strong>Luenberger Observers</strong>, and <strong>Current Measurement Error Observers</strong>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which MCU and DSP silicon platforms does FluxSentinel support?</summary>
+              <div class="faq-answer">
+                <p>
+                  We specialize in <strong>Infineon</strong> (MOTIX TLE987x/TLE989x, XMC, AURIX, TRAVEO),
+                  <strong>Texas Instruments</strong> (C2000 TMS320F28002x/3x/4x/37x/38x and DRV83xx),
+                  <strong>STMicroelectronics</strong> (STM32G4 CORDIC/FMAC, STM32F4/H7, STSPIN32), and
+                  <strong>NXP Semiconductors</strong> (S32K1/S32K3, i.MX RT, MagniV).
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which automotive and industrial communication stacks can you integrate into motor drives?</summary>
+              <div class="faq-answer">
+                <p>
+                  We integrate <strong>LIN 2.x</strong>, <strong>CAN FD</strong> (including DBC signal mapping and
+                  ISO-TP/UDS diagnostics), <strong>RS-485</strong> (Modbus RTU or custom binary framing), and
+                  <strong>EtherCAT</strong> (CiA 402 with Distributed Clocks) using DMA and priority-isolated task
+                  boundaries so network traffic never disrupts high-rate PWM control ISRs.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does SIL and HIL verification prevent blown prototype inverters?</summary>
+              <div class="faq-answer">
+                <p>
+                  In our Software-in-the-Loop (SIL) workflow, your production fixed-point C control files are compiled
+                  and swept against a realistic motor and inverter plant model across startup, parameter drift, ADC
+                  offset, and fault corners before powering live hardware—followed by PIL cycle profiling and
+                  oscilloscope bench correlation.
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
