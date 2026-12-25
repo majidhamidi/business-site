@@ -197,6 +197,7 @@ ul, ol {
   font-weight: 500;
   padding: 8px 13px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -888,11 +889,33 @@ ul, ol {
   border-color: var(--accent-primary);
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .form-status {
   margin-top: 12px;
-  font-size: 0.9rem;
-  color: #047857;
+  font-size: 0.92rem;
   font-weight: 500;
+  min-height: 1.4em;
+}
+
+.form-status.is-success {
+  color: #047857;
+}
+
+.form-status.is-error {
+  color: #b91c1c;
 }
 
 /* CTA Banner */
@@ -997,7 +1020,7 @@ ul, ol {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -1027,7 +1050,9 @@ ul, ol {
     margin-top: 6px;
     text-align: center;
   }
+}
 
+@media (max-width: 768px) {
   .grid-2,
   .grid-3,
   .grid-4,

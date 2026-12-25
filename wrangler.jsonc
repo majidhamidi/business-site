@@ -1,12 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "website",
+  "main": "./src/worker.js",
   "compatibility_date": "2026-05-23",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "CONTACT_TO_EMAIL": "info@fluxsentinel.com",
+    "CONTACT_FROM_EMAIL": "FluxSentinel Website <noreply@fluxsentinel.com>"
   },
   "compatibility_flags": [
     "nodejs_compat"

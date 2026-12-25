@@ -1,4 +1,4 @@
-/* FluxSentinel interactive utilities: mobile nav, article filtering, mailto inquiry helper */
+/* FluxSentinel interactive utilities: mobile nav, article filtering, direct /api/contact submission */
 (function () {
   "use strict";
 
@@ -39,44 +39,77 @@
     });
   }
 
-  // Static-host-safe contact form -> opens structured email draft
+  // Direct contact form submission via Cloudflare Worker /api/contact (Resend)
   var inquiryForm = document.querySelector("[data-inquiry-form]");
   if (inquiryForm) {
-    inquiryForm.addEventListener("submit", function (event) {
+    inquiryForm.addEventListener("submit", async function (event) {
       event.preventDefault();
-      var formData = new FormData(inquiryForm);
-      var name = String(formData.get("name") || "").trim();
-      var company = String(formData.get("company") || "").trim();
-      var email = String(formData.get("email") || "").trim();
-      var topic = String(formData.get("topic") || "General Technical Inquiry").trim();
-      var platform = String(formData.get("platform") || "Not specified").trim();
-      var message = String(formData.get("message") || "").trim();
-
-      var subject = "[FluxSentinel Inquiry] " + topic + (company ? " - " + company : "");
-      var bodyLines = [
-        "Name: " + name,
-        "Company: " + (company || "N/A"),
-        "Reply Email: " + email,
-        "Focus Area: " + topic,
-        "Target Silicon / Platform: " + platform,
-        "",
-        "Project Details:",
-        message
-      ];
-
-      var mailtoUrl =
-        "mailto:info@fluxsentinel.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(bodyLines.join("\n"));
 
       var statusEl = document.querySelector("[data-form-status]");
+      var submitBtn = inquiryForm.querySelector("[data-submit-btn]");
+      var defaultLabel = submitBtn ? submitBtn.textContent : "Send Technical Inquiry";
+
+      var formData = new FormData(inquiryForm);
+      var payload = {
+        name: String(formData.get("name") || "").trim(),
+        company: String(formData.get("company") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        topic: String(formData.get("topic") || "General Technical Inquiry").trim(),
+        platform: String(formData.get("platform") || "Not specified").trim(),
+        message: String(formData.get("message") || "").trim(),
+        website: String(formData.get("website") || "").trim()
+      };
+
       if (statusEl) {
-        statusEl.textContent =
-          "Opening your email client with a pre-filled engineering brief to info@fluxsentinel.com.";
+        statusEl.className = "form-status";
+        statusEl.textContent = "Sending your inquiry...";
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
       }
 
-      window.location.href = mailtoUrl;
+      try {
+        var response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        var result = {};
+        try {
+          result = await response.json();
+        } catch (_err) {
+          result = {};
+        }
+
+        if (response.ok && result.ok) {
+          if (statusEl) {
+            statusEl.className = "form-status is-success";
+            statusEl.textContent =
+              result.message || "Thank you — your inquiry has been sent to FluxSentinel.";
+          }
+          inquiryForm.reset();
+        } else {
+          if (statusEl) {
+            statusEl.className = "form-status is-error";
+            statusEl.textContent =
+              result.error ||
+              "Unable to send right now. Please email info@fluxsentinel.com directly.";
+          }
+        }
+      } catch (_networkErr) {
+        if (statusEl) {
+          statusEl.className = "form-status is-error";
+          statusEl.textContent =
+            "Network error while sending. Please email info@fluxsentinel.com directly.";
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultLabel;
+        }
+      }
     });
   }
 })();

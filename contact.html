@@ -67,11 +67,15 @@
           <div class="prose" style="padding: 34px;">
             <h2 style="margin-top: 0; border-top: none; padding-top: 0;">Project Scoping Brief</h2>
             <p>
-              Fill in the details below to generate a structured technical inquiry email addressed directly to
+              Submit the technical brief below and our engineering team will follow up directly from
               <a href="mailto:info@fluxsentinel.com"><strong>info@fluxsentinel.com</strong></a>.
             </p>
 
             <form class="form-grid" data-inquiry-form>
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-field">
                 <label for="name">Your Name *</label>
                 <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
@@ -121,8 +125,8 @@
               </div>
 
               <div class="form-field full">
-                <button class="btn btn-secondary" type="submit" style="width: fit-content;">
-                  Prepare Email to info@fluxsentinel.com
+                <button class="btn btn-secondary" type="submit" style="width: fit-content;" data-submit-btn>
+                  Send Technical Inquiry
                 </button>
                 <div class="form-status" role="status" aria-live="polite" data-form-status></div>
               </div>
